@@ -11,7 +11,7 @@ using TaskDb.Data;
 namespace TaskDb.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260424111101_AddDueDateToTask")]
+    [Migration("20260424113156_AddDueDateToTask")]
     partial class AddDueDateToTask
     {
         /// <inheritdoc />
