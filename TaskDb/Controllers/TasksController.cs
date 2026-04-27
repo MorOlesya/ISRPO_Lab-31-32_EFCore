@@ -149,4 +149,20 @@ public class TasksController : ControllerBase {
             .ToListAsync();
         return Ok(overdue);
     }
+
+    [HttpPatch("complete-all")]
+    public async Task<ActionResult> completeAll() {
+        var count = await _db.Tasks
+            .Where(t => !t.IsCompleted)
+            .ExecuteUpdateAsync(s => s.SetProperty(t => t.IsCompleted, true));
+        return Ok(new { Updated = count });
+    }
+
+    [HttpDelete("completed")]
+    public async Task<ActionResult> deleteCompleted() {
+        var count = await _db.Tasks
+            .Where(t => t.IsCompleted)
+            .ExecuteDeleteAsync();
+        return Ok(new { Deleted = count });
+    }
 }
